@@ -1,0 +1,9 @@
+{
+  "name": "AI Trading Agent",
+  "short_name": "AI Trader",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "description": "Local AI-assisted paper trading dashboard"
+}
