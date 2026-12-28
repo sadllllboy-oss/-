@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07111f">
+    <title>AI Trading Agent</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Personal trading agent</p>
+          <h1><span class="live-dot"></span> AI Trader</h1>
+        </div>
+        <button id="pauseButton" class="button ghost" type="button">Пауза</button>
+      </header>
+
+      <section class="grid summary">
+        <article class="card price-card">
+          <div class="card-head">
+            <div>
+              <p id="symbol">BTC/USDT</p>
+              <strong id="price">$67,240.00</strong>
+            </div>
+            <span id="change" class="pill positive">+2.84%</span>
+          </div>
+          <canvas id="chart" width="900" height="280" aria-label="Демо-график BTC/USDT"></canvas>
+        </article>
+
+        <article class="card consensus-card">
+          <div class="card-head">
+            <p>Консенсус ИИ</p>
+            <span id="agreement" class="pill">80% согласны</span>
+          </div>
+          <div class="decision">
+            <div>
+              <small>Решение</small>
+              <strong id="direction">BULLISH</strong>
+            </div>
+            <div class="score-ring" id="scoreRing">
+              <span id="score">+0.72</span>
+            </div>
+          </div>
+          <p id="criteriaCount" class="criteria-count">227 критериев</p>
+          <div id="models" class="model-list"></div>
+        </article>
+      </section>
+
+      <section class="grid controls">
+        <article class="card">
+          <p class="section-label">Стиль торговли</p>
+          <div class="segmented" id="styleControl">
+            <button type="button" data-style="scalping">Скальпинг</button>
+            <button type="button" data-style="day">Дневная</button>
+            <button type="button" data-style="swing" class="active">Свинг</button>
+          </div>
+        </article>
+        <article class="card risk-card">
+          <div>
+            <p class="section-label">Риск на сделку</p>
+            <strong id="riskValue">1.00%</strong>
+          </div>
+          <input id="riskControl" type="range" min="0.25" max="5" step="0.25" value="1">
+        </article>
+        <article class="card exchange-card">
+          <label class="section-label" for="exchangeControl">Биржа</label>
+          <select id="exchangeControl">
+            <option value="binance">Binance</option>
+            <option value="bybit" selected>Bybit</option>
+            <option value="okx">OKX</option>
+          </select>
+        </article>
+      </section>
+
+      <section class="grid trade-row">
+        <article class="card trade-plan">
+          <div class="card-head">
+            <p>План защиты сделки</p>
+            <span class="pill positive">SL / TP 1:2</span>
+          </div>
+          <div class="levels">
+            <div><small>Вход</small><strong id="entry">$67,240</strong></div>
+            <div><small>Stop Loss</small><strong id="stopLoss" class="loss">$66,920</strong></div>
+            <div><small>Take Profit</small><strong id="takeProfit" class="gain">$67,880</strong></div>
+          </div>
+        </article>
+        <article class="card action-card">
+          <button id="paperTrade" class="button primary" type="button">
+            <span>Открыть paper-сделку</span>
+            <small id="paperStatus">Демо-баланс: $10,000</small>
+          </button>
+          <button id="liveTrade" class="button live" type="button">Live торговля</button>
+        </article>
+      </section>
+
+      <section class="card history-card">
+        <div class="card-head">
+          <p>История операций</p>
+          <span id="tradeCount" class="pill">0 сделок</span>
+        </div>
+        <div id="history" class="history-empty">Операции появятся после открытия сделки</div>
+      </section>
+
+      <footer>
+        Только для информационных целей. ИИ не гарантирует прибыль. Начиная live-торговлю, проверьте биржу, лимиты и правила риска.
+      </footer>
+    </main>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
